@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rydmate - Book Your Ride</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./navbar.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-shape" style="top: 60%; right: 8%; width: 250px; height: 250px; background: radial-gradient(circle, rgba(230, 57, 70, 0.03) 0%, transparent 70%); animation-delay: 5s;"></div>
+        <div class="road-pattern" style="top: 20%;"></div>
+        <div class="road-pattern" style="top: 50%; animation-delay: 1.5s;"></div>
+        <div class="road-pattern" style="top: 80%; animation-delay: 3s;"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="#" class="logo">
+                <i class="fas fa-taxi"></i>
+                <span>RydMate</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#dashboard" style="color: #e63946;">Dashboard</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Offcanvas Menu -->
+    <div class="offcanvas-overlay" id="offcanvasOverlay"></div>
+    <div class="offcanvas" id="offcanvas">
+        <ul class="offcanvas-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#dashboard" style="color: #e63946;">Dashboard</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-left">
+                <div class="hero-quote">
+                    <h1>Your Journey Starts <span class="highlight">Here</span></h1>
+                    <p>Book a ride anytime — Fast, Reliable & Affordable</p>
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <span>24/7 Safe & Secure Rides</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <span>Real-Time Trip Tracking</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <span>Best Prices Guaranteed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="booking-tabs">
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="switchTab(0)"><i class="fas fa-route"></i> Single Trip</button>
+                        <button class="tab-btn" onclick="switchTab(1)"><i class="fas fa-sync-alt"></i> Round Trip</button>
+                    </div>
+                    <div class="tab-content active">
+                        <form>
+                            <div class="form-group">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <input type="text" placeholder="Pickup Location" required>
+                            </div>
+                            <div class="form-group">
+                                <i class="fas fa-location-arrow"></i>
+                                <input type="text" placeholder="Drop Location" required>
+                            </div>
+                            <div class="form-group">
+                                <i class="far fa-calendar"></i>
+                                <input type="datetime-local" required>
+                            </div>
+                            <div class="form-group">
+                                <i class="fas fa-car"></i>
+                                <select required>
+                                    <option value="">Select Vehicle Type</option>
+                                    <option value="bike">Bike Taxi</option>
+                                    <option value="auto">Auto</option>
+                                    <option value="car">Car</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="book-btn">Book Now <i class="fas fa-arrow-right"></i></button>
+                        </form>
+                    </div>
+                    <div class="tab-content">
+                        <form>
+                            <div class="form-group">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <input type="text" placeholder="Pickup Location" required>
+                            </div>
+                            <div class="form-group">
+                                <i class="fas fa-location-arrow"></i>
+                                <input type="text" placeholder="Destination" required>
+                            </div>
+                            <div class="form-group">
+                                <i class="far fa-calendar"></i>
+                                <input type="date" placeholder="Departure Date" required>
+                            </div>
+                            <div class="form-group">
+                                <i class="far fa-calendar-check"></i>
+                                <input type="date" placeholder="Return Date" required>
+                            </div>
+                            <div class="form-group">
+                                <i class="fas fa-car"></i>
+                                <select required>
+                                    <option value="">Select Vehicle Type</option>
+                                    <option value="bike">Bike Taxi</option>
+                                    <option value="auto">Auto</option>
+                                    <option value="car">Car</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="book-btn">Book Now <i class="fas fa-arrow-right"></i></button>
+                        </form>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="services-container">
+            <h2 class="section-title">Choose Your Ride</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <h3>Bike Taxi</h3>
+                    <p>Quick and affordable rides through city traffic. Perfect for solo travelers who value speed and efficiency.</p>
+                    <button class="service-btn">Book Now</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck-pickup"></i>
+                    </div>
+                    <h3>Auto</h3>
+                    <p>Comfortable short-distance trips with protection from weather. Ideal for quick errands and local commutes.</p>
+                    <button class="service-btn">Book Now</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Car</h3>
+                    <p>Smooth rides for longer journeys with AC comfort. Perfect for families, groups, and premium travel experiences.</p>
+                    <button class="service-btn">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tour Packages Section -->
+    <section class="tours">
+        <div class="tours-container">
+            <h2 class="section-title">Explore Tour Packages</h2>
+            <div class="carousel-container">
+                <button class="carousel-btn prev" onclick="slideCarousel(-1)"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel" id="carousel">
+                    <div class="tour-card">
+                        <div class="tour-icon"><i class="fas fa-umbrella-beach"></i></div>
+                        <h3>Beach Paradise</h3>
+                        <p>Experience the serene beauty of coastal destinations with our all-inclusive beach tour package.</p>
+                        <p class="tour-price">2 Days | ₹2,999</p>
+                        <button class="service-btn">View Package</button>
+                    </div>
+                    <div class="tour-card">
+                        <div class="tour-icon"><i class="fas fa-mountain"></i></div>
+                        <h3>Mountain Escape</h3>
+                        <p>Discover breathtaking mountain views and adventure activities in the heart of nature.</p>
+                        <p class="tour-price">3 Days | ₹4,499</p>
+                        <button class="service-btn">View Package</button>
+                    </div>
+                    <div class="tour-card">
+                        <div class="tour-icon"><i class="fas fa-landmark"></i></div>
+                        <h3>Heritage Tour</h3>
+                        <p>Explore historical monuments and cultural landmarks with expert guided tours.</p>
+                        <p class="tour-price">2 Days | ₹3,299</p>
+                        <button class="service-btn">View Package</button>
+                    </div>
+                    <div class="tour-card">
+                        <div class="tour-icon"><i class="fas fa-city"></i></div>
+                        <h3>City Lights</h3>
+                        <p>Experience the vibrant nightlife and urban attractions of major metropolitan cities.</p>
+                        <p class="tour-price">1 Day | ₹1,999</p>
+                        <button class="service-btn">View Package</button>
+                    </div>
+                    <div class="tour-card">
+                        <div class="tour-icon"><i class="fas fa-paw"></i></div>
+                        <h3>Wildlife Safari</h3>
+                        <p>Embark on an exciting wildlife adventure with expert naturalists and comfortable accommodations.</p>
+                        <p class="tour-price">4 Days | ₹6,999</p>
+                        <button class="service-btn">View Package</button>
+                    </div>
+                </div>
+                <button class="carousel-btn next" onclick="slideCarousel(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Booking Section -->
+    <section class="timeline-booking">
+        <div class="timeline-booking-container">
+            <h2 class="section-title">Book Your Trip in 4 Easy Steps</h2>
+            <div class="timeline-container">
+                <div class="timeline-steps">
+                    <div class="timeline-line">
+                        <div class="timeline-progress" id="timelineProgress" style="width: 25%;"></div>
+                    </div>
+                    <div class="timeline-step active" data-step="1">
+                        <div class="step-circle">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <span class="step-label">Location</span>
+                    </div>
+                    <div class="timeline-step" data-step="2">
+                        <div class="step-circle">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <span class="step-label">Date & Time</span>
+                    </div>
+                    <div class="timeline-step" data-step="3">
+                        <div class="step-circle">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <span class="step-label">Vehicle</span>
+                    </div>
+                    <div class="timeline-step" data-step="4">
+                        <div class="step-circle">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="step-label">Confirm</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+
+    <section class="offers" id="offers">
+        <h2 class="section-title">Special Offers</h2>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-icon">
+                    <i class="fas fa-percent"></i>
+                </div>
+                <h3>First Ride Discount</h3>
+                <p>Get 20% off on your first ride with us. Start your journey with Rydmate today!</p>
+                <div class="offer-code">FIRST20</div>
+                <button class="offer-btn">Apply Offer</button>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <h3>Refer & Earn</h3>
+                <p>Refer a friend and earn ₹100 rewards on their first ride. Share the joy of comfortable travel!</p>
+                <div class="offer-code">REFER100</div>
+                <button class="offer-btn">Apply Offer</button>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">
+                    <i class="fas fa-calendar-week"></i>
+                </div>
+                <h3>Weekend Special</h3>
+                <p>Flat 15% off on all weekend bookings. Limited time only! Plan your weekend getaway now.</p>
+                <div class="offer-code">WEEKEND15</div>
+                <button class="offer-btn">Apply Offer</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <h2 class="section-title">What Our Riders Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Rydmate has transformed my daily commute. The drivers are professional, cars are clean, and the app is incredibly easy to use. Highly recommended!"</p>
+                    <div class="user-info">
+                        <div class="user-avatar">PS</div>
+                        <div class="user-name">Priya Sharma</div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"I've been using Rydmate for my business travels and it never disappoints. Always on time, great service, and transparent pricing. Five stars all the way!"</p>
+                    <div class="user-info">
+                        <div class="user-avatar">RK</div>
+                        <div class="user-name">Rajesh Kumar</div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <p>"Excellent service with competitive rates. The live tracking feature gives me peace of mind when traveling alone at night. Will definitely use again!"</p>
+                    <div class="user-info">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-name">Anita Desai</div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Best cab service in the city! Quick booking, friendly drivers, and the tour packages are amazing. Took my family on a weekend trip and it was perfect!"</p>
+                    <div class="user-info">
+                        <div class="user-avatar">VS</div>
+                        <div class="user-name">Vikram Singh</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Blog Section -->
+    <section class="blog" id="blog">
+        <div class="blog-container">
+            <h2 class="section-title">Latest from Our Blog</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&q=80" alt="Road Trip">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> October 15, 2025</span>
+                            <span><i class="far fa-user"></i> Admin</span>
+                        </div>
+                        <h3>Top 10 Road Trip Destinations for Winter 2025</h3>
+                        <p>Discover the most scenic and exciting road trip destinations perfect for your winter getaway. From mountain retreats to coastal drives.</p>
+                        <a href="#" class="blog-btn">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1494515843206-f3117d3f51b7?w=600&q=80" alt="Safety">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> October 12, 2025</span>
+                            <span><i class="far fa-user"></i> Admin</span>
+                        </div>
+                        <h3>Safety Tips for Solo Travelers Using Cab Services</h3>
+                        <p>Essential safety guidelines and best practices to ensure a secure and comfortable journey when traveling alone with cab services.</p>
+                        <a href="#" class="blog-btn">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=600&q=80" alt="Savings">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> October 10, 2025</span>
+                            <span><i class="far fa-user"></i> Admin</span>
+                        </div>
+                        <h3>How to Save Money on Daily Commutes with Rydmate</h3>
+                        <p>Smart tips and tricks to maximize your savings while using our cab services for your daily travel needs. Save more, travel better.</p>
+                        <a href="#" class="blog-btn">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Trip Card -->
+    <div class="float-card trip-card" onclick="toggleCard(this)">
+        <div class="trip-icon"><i class="fas fa-route"></i></div>
+        <div class="trip-details">
+            <div class="trip-header">
+                <div class="trip-status">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div>
+                    <h3>Current Trip</h3>
+                </div>
+            </div>
+            <div class="trip-info-row">
+                <span class="trip-info-label">Driver</span>
+                <span class="trip-info-value">Ramesh Kumar</span>
+            </div>
+            <div class="trip-info-row">
+                <span class="trip-info-label">Vehicle</span>
+                <span class="trip-info-value">Honda City</span>
+            </div>
+            <div class="trip-info-row">
+                <span class="trip-info-label">Plate Number</span>
+                <span class="trip-info-value">TN 01 AB 1234</span>
+            </div>
+            <div class="trip-info-row">
+                <span class="trip-info-label">ETA</span>
+                <span class="trip-info-value">12 minutes</span>
+            </div>
+            <div class="trip-info-row">
+                <span class="trip-info-label">Fare</span>
+                <span class="trip-info-value">₹285</span>
+            </div>
+            <div class="trip-actions">
+                <button class="trip-btn trip-btn-primary">
+                    <i class="fas fa-map-marked-alt"></i> Track Trip
+                </button>
+                <button class="trip-btn trip-btn-secondary">
+                    <i class="fas fa-times-circle"></i> End Trip
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Chat Card -->
+    <div class="float-card chat-card" onclick="toggleCard(this)">
+        <div class="chat-icon"><i class="fas fa-comments"></i></div>
+        <div class="chat-content">
+            <div class="chat-header">
+                <h3>Chat Support</h3>
+                <p>We're here to help you 24/7</p>
+            </div>
+            <div class="chat-messages">
+                <div class="chat-greeting">
+                    Hi! How can I help you today? Choose from the options below or type your message.
+                </div>
+                <div class="chat-options">
+                    <div class="chat-option">
+                        <i class="fas fa-taxi"></i>
+                        <span>Book a Ride</span>
+                    </div>
+                    <div class="chat-option">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Track My Ride</span>
+                    </div>
+                    <div class="chat-option">
+                        <i class="fas fa-headset"></i>
+                        <span>Contact Support</span>
+                    </div>
+                    <div class="chat-option">
+                        <i class="fas fa-question-circle"></i>
+                        <span>FAQs</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <div class="chat-input">
+                    <input type="text" placeholder="Type your message...">
+                    <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+ <div class="bg-animation">
+        <div class="floating-shape" style="top: 10%; left: 5%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(230, 57, 70, 0.03) 0%, transparent 70%);"></div>
+        <div class="floating-shape" style="top: 60%; right: 8%; width: 250px; height: 250px; background: radial-gradient(circle, rgba(230, 57, 70, 0.03) 0%, transparent 70%); animation-delay: 5s;"></div>
+        
+        <!-- Road Patterns -->
+        <div class="road-pattern" style="top: 20%;"></div>
+        <div class="road-pattern" style="top: 50%; animation-delay: 1.5s;"></div>
+        <div class="road-pattern" style="top: 80%; animation-delay: 3s;"></div>
+        
+        <!-- Animated Cabs -->
+        <div class="cab-element" style="top: 15%; animation-delay: 0s;">
+            <i class="fas fa-taxi"></i>
+        </div>
+        <div class="cab-element" style="top: 35%; animation-delay: 8s;">
+            <i class="fas fa-car"></i>
+        </div>
+        <div class="cab-element" style="top: 55%; animation-delay: 16s;">
+            <i class="fas fa-car-side"></i>
+        </div>
+        <div class="cab-element" style="top: 75%; animation-delay: 12s;">
+            <i class="fas fa-shuttle-van"></i>
+        </div>
+        
+        <!-- Location Pins -->
+        <div class="location-pin" style="top: 25%; left: 15%; animation-delay: 0s;">
+            <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <div class="location-pin" style="top: 65%; right: 20%; animation-delay: 1.5s;">
+            <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <div class="location-pin" style="top: 45%; left: 70%; animation-delay: 3s;">
+            <i class="fas fa-map-marker-alt"></i>
+        </div>
+        
+        <!-- Steering Wheels -->
+        <div class="steering-wheel" style="top: 10%; right: 15%;">
+            <i class="fas fa-dharmachakra"></i>
+        </div>
+        <div class="steering-wheel" style="bottom: 20%; left: 10%; animation-delay: 10s;">
+            <i class="fas fa-dharmachakra"></i>
+        </div>
+        <div class="steering-wheel" style="top: 50%; right: 5%; animation-delay: 5s;">
+            <i class="fas fa-dharmachakra"></i>
+        </div>
+        
+        <!-- Route Lines -->
+        <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.02;">
+            <path d="M 100 200 Q 300 100 500 200 T 900 200" stroke="var(--primary-red)" stroke-width="3" fill="none" stroke-dasharray="10,10">
+                <animate attributeName="stroke-dashoffset" from="0" to="20" dur="2s" repeatCount="indefinite"/>
+            </path>
+            <path d="M 200 400 Q 400 500 600 400 T 1000 400" stroke="var(--primary-red)" stroke-width="3" fill="none" stroke-dasharray="10,10">
+                <animate attributeName="stroke-dashoffset" from="0" to="20" dur="2.5s" repeatCount="indefinite"/>
+            </path>
+        </svg>
+    </div>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-taxi"></i>
+                        <span>Rydmate</span>
+                    </div>
+                    <p>Rydmate provides fast, safe, and affordable cab services with live trip tracking and 24/7 support. Your journey, our priority.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123, Main Street, City, State</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> support@Rydmate.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#offers">Offers</a>
+                    <a href="#blog">Blog</a>
+                    <a href="#dashboard">Dashboard</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Rydmate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./scripts.js"></script>
+</body>
